@@ -19,6 +19,15 @@ jobs:
       - name: Unzip project
         run: unzip -q RubVndWidget-project.zip
 
+      - name: Fix widget description
+        run: |
+          sed -i 's|android:description="[^"]*"|android:description="@string/widget_description"|' RubVndWidget/app/src/main/res/xml/rate_widget_info.xml
+          cat > RubVndWidget/app/src/main/res/values/strings.xml <<'EOF'
+          <resources>
+              <string name="widget_description">Курс рубля к донгу</string>
+          </resources>
+          EOF
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
